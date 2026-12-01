@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+test-results/
+playwright-report/
+.env
+.env.*
+# Material bruto do cliente (contém preços de compra e dados do fornecedor): nunca publicar
+InformacoesIniciais/
+# Documentos internos de planejamento: ficam só no computador
+SPEC.md
+tasks/

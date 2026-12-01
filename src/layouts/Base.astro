@@ -1,0 +1,107 @@
+---
+import '../styles/theme.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { otherLang, pages, ui, url, type Lang, type PageKey } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  page: PageKey;
+}
+
+const { lang, page } = Astro.props;
+const t = ui(lang);
+const meta = t.meta[page];
+const site = Astro.site ?? new URL('http://localhost');
+const abs = (l: Lang) => new URL(url(pages[page][l]), site).href;
+const other = otherLang(lang);
+---
+
+<!doctype html>
+<html lang={t.htmlLang} class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{meta.title}</title>
+    <meta name="description" content={meta.description} />
+    <link rel="canonical" href={abs(lang)} />
+    <link rel="alternate" hreflang={t.htmlLang} href={abs(lang)} />
+    <link rel="alternate" hreflang={ui(other).htmlLang} href={abs(other)} />
+    <link rel="alternate" hreflang="x-default" href={abs('en')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={t.brand.name} />
+    <meta property="og:title" content={meta.title} />
+    <meta property="og:description" content={meta.description} />
+    <meta property="og:url" content={abs(lang)} />
+    <meta property="og:locale" content={t.ogLocale} />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" type="image/png" href={url('/favicon.png')} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap"
+    />
+    <script is:inline>
+      document.documentElement.classList.remove('no-js');
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t.nav.skip}</a>
+    <Header lang={lang} page={page} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+
+    <script>
+      const header = document.querySelector<HTMLElement>('[data-header]');
+      const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+
+      const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 24);
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      const setMenu = (open: boolean) => {
+        if (!header || !toggle) return;
+        header.classList.toggle('is-open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute(
+          'aria-label',
+          (open ? toggle.dataset.labelClose : toggle.dataset.labelOpen) ?? '',
+        );
+        document.body.style.overflow = open ? 'hidden' : '';
+      };
+      toggle?.addEventListener('click', () =>
+        setMenu(toggle.getAttribute('aria-expanded') !== 'true'),
+      );
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
+          setMenu(false);
+          toggle.focus();
+        }
+      });
+      window.matchMedia('(min-width: 1081px)').addEventListener('change', (event) => {
+        if (event.matches) setMenu(false);
+      });
+
+      const revealables = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            }
+          },
+          { rootMargin: '0px 0px -8% 0px' },
+        );
+        revealables.forEach((element) => observer.observe(element));
+      } else {
+        revealables.forEach((element) => element.classList.add('is-visible'));
+      }
+    </script>
+  </body>
+</html>

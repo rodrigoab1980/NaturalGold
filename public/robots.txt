@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rodrigoab1980.github.io/NaturalGold/sitemap-index.xml

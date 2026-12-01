@@ -1,0 +1,84 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-full.png';
+import Base from '../layouts/Base.astro';
+import { pageUrl, ui, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui(lang);
+---
+
+<Base lang={lang} page="home">
+  <section class="hero">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <Image
+        src={logo}
+        alt={`${t.brand.name} — ${t.brand.tagline}`}
+        loading="eager"
+        fetchpriority="high"
+        class="hero-logo"
+      />
+      <p class="eyebrow">{t.home.eyebrow}</p>
+      <h1><span class="gold-text">{t.home.title}</span></h1>
+      <p class="lead">{t.home.lead}</p>
+      <div class="actions">
+        <a class="btn btn--solid" href={pageUrl('collection', lang)}>{t.home.ctaPrimary}</a>
+        <a class="btn btn--ghost" href={pageUrl('wholesale', lang)}>{t.home.ctaSecondary}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: grid;
+    align-items: center;
+    padding: calc(var(--header-h) + 40px) 0 72px;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .glow {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(60% 45% at 50% 22%, rgba(217, 165, 32, 0.2), transparent 70%),
+      radial-gradient(90% 60% at 50% 110%, rgba(154, 116, 18, 0.22), transparent 70%);
+  }
+  .hero-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .hero-logo {
+    width: min(420px, 78vw);
+    margin-bottom: clamp(20px, 4vw, 40px);
+  }
+  .eyebrow::after {
+    content: '';
+    width: 36px;
+    height: 1px;
+    background: var(--gold);
+  }
+  h1 {
+    max-width: 16ch;
+  }
+  .lead {
+    margin-inline: auto;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 1.5rem;
+  }
+</style>

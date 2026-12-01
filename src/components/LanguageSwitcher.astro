@@ -1,0 +1,75 @@
+---
+import { otherLang, pageUrl, ui, type Lang, type PageKey } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  page: PageKey;
+}
+
+const { lang, page } = Astro.props;
+const target = otherLang(lang);
+const t = ui(lang);
+---
+
+<a
+  class="lang-switch"
+  href={pageUrl(page, target)}
+  hreflang={ui(target).htmlLang}
+  lang={ui(target).htmlLang}
+  title={t.switcher.title}
+  aria-label={t.switcher.title}
+  data-lang-switch
+>
+  {
+    target === 'pt' ? (
+      <svg class="flag" viewBox="0 0 28 20" width="28" height="20" aria-hidden="true">
+        <rect width="28" height="20" rx="2.5" fill="#009739" />
+        <path d="M14 2.6 25 10 14 17.4 3 10Z" fill="#FEDD00" />
+        <circle cx="14" cy="10" r="4.4" fill="#012169" />
+        <path d="M9.8 9.2c3-.7 6 .1 8.4 1.9" fill="none" stroke="#fff" stroke-width=".9" />
+      </svg>
+    ) : (
+      <svg class="globe" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5" />
+        <path
+          d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+        />
+      </svg>
+    )
+  }
+  <span>{t.switcher.label}</span>
+</a>
+
+<style>
+  .lang-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--text);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-decoration: none;
+    transition:
+      border-color 0.3s var(--ease),
+      background 0.3s var(--ease);
+  }
+  .lang-switch:hover {
+    border-color: var(--gold-bright);
+    background: rgba(217, 165, 32, 0.1);
+  }
+  .flag {
+    border-radius: 3px;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.15);
+  }
+  .globe {
+    color: var(--gold-bright);
+  }
+</style>
