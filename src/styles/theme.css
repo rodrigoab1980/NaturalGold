@@ -14,7 +14,7 @@
   --font-display: 'Jost', 'Century Gothic', 'Avenir Next', sans-serif;
   --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  --header-h: 76px;
+  --header-h: 88px;
   --gutter: clamp(20px, 5vw, 64px);
   --max: 1240px;
   --section: clamp(72px, 10vw, 136px);

@@ -1,5 +1,5 @@
 ---
-import logo from '../assets/brand/logo-principal.svg';
+import logo from '../assets/brand/logo-vertical-compacto.svg';
 import { pageUrl, sections, ui, type Lang } from '../i18n';
 import { contact, instagramUrl } from '../config/contact';
 
@@ -15,7 +15,8 @@ const year = new Date().getFullYear();
 
 <footer class="site-footer">
   <div class="container inner">
-    <img class="logo" src={logo.src} width={logo.width} height={logo.height} alt={`${t.brand.name} — ${t.brand.tagline}`} loading="lazy" />
+    <img class="logo" src={logo.src} width={logo.width} height={logo.height} alt={t.brand.name} loading="lazy" />
+    <p class="tagline">{t.brand.tagline}</p>
     <p class="about">{t.footer.about}</p>
     <nav aria-label={t.nav.label}>
       <ul>
@@ -51,7 +52,15 @@ const year = new Date().getFullYear();
     text-align: center;
   }
   .logo {
-    width: min(300px, 70vw);
+    width: min(380px, 80vw);
+  }
+  .tagline {
+    margin: -8px 0 0;
+    color: var(--stone);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
   }
   .about {
     max-width: 46ch;

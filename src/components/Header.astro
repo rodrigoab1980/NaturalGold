@@ -1,5 +1,5 @@
 ---
-import logo from '../assets/brand/logo-horizontal.svg';
+import logo from '../assets/brand/logo-horizontal-compacto.svg';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import { pageUrl, sections, ui, type Lang, type PageKey } from '../i18n';
 
@@ -92,7 +92,7 @@ const home = pageUrl('home', lang);
     flex: none;
   }
   .brand img {
-    width: 210px;
+    width: 290px;
   }
 
   .nav {
@@ -221,9 +221,14 @@ const home = pageUrl('home', lang);
     }
   }
 
-  @media (max-width: 420px) {
+  @media (max-width: 640px) {
     .brand img {
-      width: 168px;
+      width: 210px;
+    }
+  }
+  @media (max-width: 400px) {
+    .brand img {
+      width: 178px;
     }
   }
 
