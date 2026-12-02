@@ -8,5 +8,7 @@ playwright-report/
 # Material bruto do cliente (contém preços de compra e dados do fornecedor): nunca publicar
 InformacoesIniciais/
 # Documentos internos de planejamento: ficam só no computador
-SPEC.md
+SPEC*.md
 tasks/
+# Entregas de pesquisa e marca: ficam só no computador
+Entregas/

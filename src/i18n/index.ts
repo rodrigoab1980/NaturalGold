@@ -4,16 +4,16 @@ import pt from './pt';
 export type Lang = 'en' | 'pt';
 export type Dictionary = typeof en;
 
-/** Cada página e seu endereço equivalente em cada idioma. */
+/** O site é uma página única: um endereço por idioma. */
 export const pages = {
   home: { en: '/', pt: '/pt/' },
-  goldenGrass: { en: '/golden-grass/', pt: '/pt/capim-dourado/' },
-  collection: { en: '/collection/', pt: '/pt/colecao/' },
-  about: { en: '/about/', pt: '/pt/sobre/' },
-  wholesale: { en: '/wholesale/', pt: '/pt/atacado/' },
 } as const;
 
 export type PageKey = keyof typeof pages;
+
+/** Seções da página, na ordem do menu. O id é o mesmo nos dois idiomas. */
+export const sections = ['material', 'artisans', 'collection', 'wholesale', 'about'] as const;
+export type SectionKey = (typeof sections)[number];
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 

@@ -1,12 +1,21 @@
 export const BASE = '/NaturalGold';
 
-/** As cinco páginas e seus endereços equivalentes em cada idioma. */
-export const PAGES = [
-  { key: 'home', en: '/', pt: '/pt/' },
-  { key: 'goldenGrass', en: '/golden-grass/', pt: '/pt/capim-dourado/' },
-  { key: 'collection', en: '/collection/', pt: '/pt/colecao/' },
-  { key: 'about', en: '/about/', pt: '/pt/sobre/' },
-  { key: 'wholesale', en: '/wholesale/', pt: '/pt/atacado/' },
-] as const;
+/** Página única: um endereço por idioma. */
+export const PAGES = [{ key: 'home', en: '/', pt: '/pt/' }] as const;
 
 export const ALL_PATHS = PAGES.flatMap((page) => [page.en, page.pt]);
+
+/** Seções com link no menu. */
+export const SECTIONS = ['material', 'artisans', 'collection', 'wholesale', 'about'] as const;
+
+/** Endereços da versão antiga de cinco páginas, que não devem mais existir. */
+export const REMOVED_PATHS = [
+  '/golden-grass/',
+  '/collection/',
+  '/about/',
+  '/wholesale/',
+  '/pt/capim-dourado/',
+  '/pt/colecao/',
+  '/pt/sobre/',
+  '/pt/atacado/',
+];
